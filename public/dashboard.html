@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Files — Vaultly</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-mark">V</div> Vaultly
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+    <div class="storage-widget" id="storageWidget"></div>
+    <div class="user-chip" id="userChip"></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-icon menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search your files…" />
+      </div>
+      <div style="flex:1"></div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="pageTitle">My Files</h1>
+          <div class="page-sub" id="pageSub">Everything you've uploaded, organized your way</div>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="newFolderBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v4M10 13h4"/></svg>
+            New folder
+          </button>
+          <button class="btn btn-primary" id="uploadBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            Upload
+          </button>
+          <input type="file" id="fileInput" multiple class="hidden" />
+        </div>
+      </div>
+
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+
+      <div class="dropzone hidden" id="dropzone">
+        <div class="dropzone-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <div class="dropzone-title">Drop files to upload</div>
+        <div class="dropzone-sub">Release to add them to this folder</div>
+      </div>
+
+      <div class="upload-queue" id="uploadQueue"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <span class="page-sub" id="itemCount"></span>
+        </div>
+        <div class="view-toggle">
+          <button id="viewGridBtn" class="active" title="Grid view">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button id="viewListBtn" title="List view">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="fileArea"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- Sidebar bottom (storage + account), injected via JS to keep nav ordered ---------- -->
+<template id="sidebarNavTemplate">
+  <a class="nav-item" data-nav="files" href="/dashboard.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    My Files
+  </a>
+  <a class="nav-item" data-nav="shares" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg>
+    Share Links
+  </a>
+  <a class="nav-item" data-nav="admin" href="/admin.html" id="adminNavItem" style="display:none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/></svg>
+    Admin
+  </a>
+</template>
+
+<!-- ---------- Rename modal ---------- -->
+<div class="modal-overlay" id="renameModal">
+  <div class="modal">
+    <div class="modal-title">Rename</div>
+    <div class="field mt-16">
+      <input class="input" id="renameInput" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="UI.closeModal('renameModal')">Cancel</button>
+      <button class="btn btn-primary" id="renameConfirmBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- New folder modal ---------- -->
+<div class="modal-overlay" id="folderModal">
+  <div class="modal">
+    <div class="modal-title">New folder</div>
+    <div class="field mt-16">
+      <input class="input" id="folderNameInput" placeholder="Folder name" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="UI.closeModal('folderModal')">Cancel</button>
+      <button class="btn btn-primary" id="folderConfirmBtn">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- Move modal ---------- -->
+<div class="modal-overlay" id="moveModal">
+  <div class="modal">
+    <div class="modal-title">Move to…</div>
+    <div class="modal-sub">Choose a destination folder</div>
+    <div class="field" id="moveFolderList" style="max-height:260px; overflow:auto; display:flex; flex-direction:column; gap:4px;"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="UI.closeModal('moveModal')">Cancel</button>
+      <button class="btn btn-primary" id="moveConfirmBtn">Move here</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- Share modal ---------- -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal">
+    <div class="modal-title">Share link</div>
+    <div class="modal-sub">Anyone with the link can access this item</div>
+
+    <div class="field">
+      <label>Password (optional)</label>
+      <input class="input" id="sharePassword" type="password" placeholder="Leave blank for no password" />
+    </div>
+    <div class="field">
+      <label>Expires in</label>
+      <select class="input" id="shareExpiry">
+        <option value="">Never</option>
+        <option value="1">1 hour</option>
+        <option value="24">1 day</option>
+        <option value="168">7 days</option>
+        <option value="720">30 days</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Download limit (optional)</label>
+      <input class="input" id="shareLimit" type="number" min="1" placeholder="Unlimited" />
+    </div>
+
+    <div id="shareResult" class="hidden">
+      <div class="field">
+        <label>Your share link</label>
+        <div class="flex gap-8">
+          <input class="input mono" id="shareResultUrl" readonly />
+          <button class="btn" id="shareCopyBtn">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="UI.closeModal('shareModal')">Close</button>
+      <button class="btn btn-primary" id="shareCreateBtn">Create link</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- Context dropdown (positioned dynamically) ---------- -->
+<div class="dropdown" id="contextMenu"></div>
+
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

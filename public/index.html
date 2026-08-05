@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaultly — Cloud storage, minus the friction</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header class="landing-header">
+  <div class="flex items-center gap-8">
+    <div class="logo-mark">V</div>
+    <strong class="display" style="font-size:16px;">Vaultly</strong>
+  </div>
+  <nav class="landing-nav">
+    <a href="/login.html" class="btn btn-ghost">Log in</a>
+    <a href="/register.html" class="btn btn-primary">Sign up free</a>
+  </nav>
+</header>
+
+<main class="landing-main">
+  <h1 class="landing-title display">Drop a file. Get a link. Done.</h1>
+  <p class="landing-sub">No account needed for a quick share — guest uploads live for 24 hours. Sign up for permanent storage, folders, and full file management.</p>
+
+  <div class="dropzone" id="dropzone">
+    <div class="dropzone-icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    </div>
+    <div class="dropzone-title">Drag &amp; drop or click to upload</div>
+    <div class="dropzone-sub">Guest files up to 2&nbsp;GB · auto-deleted after 24 hours</div>
+    <input type="file" id="fileInput" multiple />
+  </div>
+
+  <div class="upload-queue" id="uploadQueue"></div>
+
+  <div class="guest-link-box" id="guestLinkBox">
+    <div class="flex items-center gap-8" style="margin-bottom:10px;">
+      <strong style="font-size:13.5px;">Your files are ready</strong>
+    </div>
+    <div id="guestLinkList" class="flex" style="flex-direction:column; gap:8px;"></div>
+    <p class="form-hint mt-8">Save this page's link or copy each share link — guest uploads aren't tied to an account and can't be recovered otherwise.</p>
+  </div>
+
+  <p class="form-hint mt-24">Want folders, unlimited retention, and an admin dashboard? <a href="/register.html" style="color:var(--accent); font-weight:600;">Create a free account</a>.</p>
+</main>
+
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "gofile-clone",
+  "version": "1.0.0",
+  "description": "Production-ready Gofile-style cloud storage app on Cloudflare Workers + D1 + R2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create gofile-db",
+    "db:migrate:local": "wrangler d1 execute gofile-db --local --file=./schema.sql",
+    "db:migrate:remote": "wrangler d1 execute gofile-db --remote --file=./schema.sql",
+    "r2:create": "wrangler r2 bucket create gofile-storage",
+    "secret:jwt": "wrangler secret put JWT_SECRET",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}

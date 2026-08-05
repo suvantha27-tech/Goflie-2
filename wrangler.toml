@@ -1,0 +1,38 @@
+name = "gofile-clone"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static frontend (login.html, dashboard.html, css/js, etc.)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# ---- D1 Database ----
+# Create with: wrangler d1 create gofile-db
+# Then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "gofile-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# ---- R2 Bucket ----
+# Create with: wrangler r2 bucket create gofile-storage
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "gofile-storage"
+
+# ---- Environment variables / secrets ----
+# Set the real secret with: wrangler secret put JWT_SECRET
+[vars]
+JWT_SECRET = "CHANGE_ME_DEV_ONLY_dev-secret-not-for-production"
+MAX_GUEST_FILE_SIZE = "2147483648"      # 2 GB per file for guests
+MAX_USER_FILE_SIZE = "10737418240"      # 10 GB per file for registered users
+DEFAULT_USER_STORAGE_LIMIT = "10737418240"  # 10 GB total per user
+GUEST_FILE_TTL_HOURS = "24"             # guest files auto-expire after 24h
+
+# ---- Cron trigger: purge expired guest files & shares ----
+[triggers]
+crons = ["0 * * * *"]
